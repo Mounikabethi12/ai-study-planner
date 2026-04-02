@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>StudyAI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- HOME -->
+<div id="home" class="page">
+    <div class="card">
+        <h1>StudyAI</h1>
+        <h2>AI-Powered Study Planning</h2>
+        <p>
+            Study smarter, not harder. Let AI craft your perfect study plan.
+            Enter your goals, subjects, and schedule to get a personalized roadmap.
+        </p>
+
+        <button onclick="showLogin()">Login</button>
+        <button onclick="start()">Start for Free</button>
+        <button onclick="showHow()">How it Works</button>
+    </div>
+</div>
+
+<!-- LOGIN -->
+<div id="login" class="page hidden">
+    <div class="card">
+        <h2>Login</h2>
+        <input placeholder="Email">
+        <input type="password" placeholder="Password">
+        <button onclick="start()">Login</button>
+
+        <p>Don't have account?</p>
+        <button onclick="showRegister()">Register</button>
+        <button onclick="goHome()">Back</button>
+    </div>
+</div>
+
+<!-- REGISTER -->
+<div id="register" class="page hidden">
+    <div class="card">
+        <h2>Register</h2>
+        <input placeholder="Full Name">
+        <input placeholder="Email">
+        <input type="password" placeholder="Password">
+        <button onclick="showLogin()">Register</button>
+        <button onclick="goHome()">Back</button>
+    </div>
+</div>
+
+<!-- HOW -->
+<div id="how" class="page hidden">
+    <div class="card">
+        <h2>How It Works</h2>
+        <p>AI analyzes your learning patterns and creates adaptive plans.</p>
+
+        <h3>Steps</h3>
+        <p>1. Sign up → Create account</p>
+        <p>2. Enter details → Subjects & time</p>
+        <p>3. Get plan → AI generates schedule</p>
+        <p>4. Track → Improve performance</p>
+
+        <button onclick="goHome()">Back</button>
+    </div>
+</div>
+
+<!-- PROGRESS -->
+<div id="progress" class="hidden"><div id="bar"></div></div>
+
+<!-- STEP 1 -->
+<div id="step1" class="page hidden">
+    <div class="card">
+        <h2>Academic Details</h2>
+
+        <select id="degree">
+            <option>B.Tech</option>
+            <option>B.Com</option>
+            <option>B.Sc</option>
+        </select>
+
+        <input id="subjects" placeholder="Subjects (comma separated)">
+
+        <h3>Level</h3>
+        <div class="options">
+            <button onclick="selectOne(this,'level')">Beginner</button>
+            <button onclick="selectOne(this,'level')">Intermediate</button>
+            <button onclick="selectOne(this,'level')">Advanced</button>
+        </div>
+
+        <div class="nav">
+            <button onclick="goHome()">Back</button>
+            <button onclick="next(2)">Continue</button>
+        </div>
+    </div>
+</div>
+
+<!-- STEP 2 -->
+<div id="step2" class="page hidden">
+    <div class="card">
+        <h2>Study Preferences</h2>
+
+        <input id="hours" placeholder="Hours per day">
+
+        <h3>Preferred Time</h3>
+        <div class="options">
+            <button onclick="selectOne(this,'time')">Morning</button>
+            <button onclick="selectOne(this,'time')">Evening</button>
+            <button onclick="selectOne(this,'time')">Night</button>
+        </div>
+
+        <h3>Study Style</h3>
+        <div class="options">
+            <button onclick="selectMulti(this,'style')">Videos</button>
+            <button onclick="selectMulti(this,'style')">Notes</button>
+            <button onclick="selectMulti(this,'style')">Quizzes</button>
+        </div>
+
+        <div class="nav">
+            <button onclick="prev(1)">Back</button>
+            <button onclick="next(3)">Continue</button>
+        </div>
+    </div>
+</div>
+
+<!-- STEP 3 -->
+<div id="step3" class="page hidden">
+    <div class="card">
+        <h2>Goals</h2>
+
+        <input id="days" placeholder="Number of days">
+        <input id="target" placeholder="Target marks">
+
+        <div class="nav">
+            <button onclick="prev(2)">Back</button>
+            <button onclick="next(4)">Continue</button>
+        </div>
+    </div>
+</div>
+
+<!-- STEP 4 -->
+<div id="step4" class="page hidden">
+    <div class="card">
+        <h2>Performance</h2>
+
+        <input id="weak" placeholder="Weak subjects">
+        <input id="strong" placeholder="Strong subjects">
+
+        <button onclick="generatePlan()">Generate Study Plan</button>
+
+        <div id="result"></div>
+
+        <button onclick="prev(3)">Back</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

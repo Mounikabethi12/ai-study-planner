@@ -1,0 +1,81 @@
+body {
+    margin:0;
+    font-family:Arial;
+    color:white;
+}
+
+.page {
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background-size:cover;
+    background-position:center;
+}
+
+/* BACKGROUNDS */
+#home { background-image:url("images/bg-home.jpg"); }
+#step1 { background-image:url("images/bg-step1.jpg"); }
+#step2 { background-image:url("images/bg-step2.jpg"); }
+#step3 { background-image:url("images/bg-step3.jpg"); }
+#step4 { background-image:url("images/bg-step4.jpg"); }
+#login, #register, #how { background-image:url("images/bg-home.jpg"); }
+
+/* CARD */
+.card {
+    background:rgba(0,0,0,0.6);
+    padding:20px;
+    border-radius:10px;
+    width:350px;
+    text-align:center;
+    backdrop-filter:blur(8px);
+}
+
+/* INPUT */
+input, select {
+    width:90%;
+    padding:10px;
+    margin:10px;
+}
+
+/* BUTTON */
+button {
+    padding:10px;
+    margin:5px;
+    cursor:pointer;
+}
+
+/* OPTIONS */
+.options button {
+    border:1px solid white;
+    background:transparent;
+    color:white;
+}
+
+.selected {
+    background:#2563eb;
+}
+
+/* NAV */
+.nav {
+    display:flex;
+    justify-content:space-between;
+}
+
+/* PROGRESS */
+#progress {
+    position:fixed;
+    top:0;
+    width:100%;
+    background:#333;
+}
+
+#bar {
+    height:6px;
+    width:25%;
+    background:#2563eb;
+}
+
+.hidden {
+    display:none;
+}
